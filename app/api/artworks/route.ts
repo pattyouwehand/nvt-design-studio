@@ -10,6 +10,8 @@ import { supabaseAdmin } from '@/lib/supabaseAdmin'
 export const runtime = 'nodejs'
 
 const MAX_FILE_SIZE = 25 * 1024 * 1024
+const MAX_DIMENSION = 10000
+const MAX_INPUT_PIXELS = 100_000_000
 
 export async function GET() {
   if (!(await getStudioUser())) {
@@ -89,21 +91,41 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const buffer = Buffer.from(
-      await file.arrayBuffer()
-    )
+    const buffer = Buffer.from(await file.arrayBuffer())
 
-    const metadata = await sharp(buffer).metadata()
+    let width: number
+    let height: number
 
-    if (
-      metadata.format !== 'png' ||
-      !metadata.width ||
-      !metadata.height ||
-      metadata.width > 10000 ||
-      metadata.height > 10000
-    ) {
+    try {
+      const image = sharp(buffer, {
+        limitInputPixels: MAX_INPUT_PIXELS,
+        failOn: 'warning'
+      })
+
+      const metadata = await image.metadata()
+
+      if (
+        metadata.format !== 'png' ||
+        !metadata.width ||
+        !metadata.height ||
+        metadata.width > MAX_DIMENSION ||
+        metadata.height > MAX_DIMENSION ||
+        (metadata.pages ?? 1) > 1
+      ) {
+        return NextResponse.json(
+          { error: 'Please upload a valid PNG image.' },
+          { status: 400 }
+        )
+      }
+
+      // Verify that the complete image can be decoded.
+      await image.stats()
+
+      width = metadata.width
+      height = metadata.height
+    } catch {
       return NextResponse.json(
-        { error: 'Please upload a valid PNG image.' },
+        { error: 'Invalid, corrupted or oversized PNG image.' },
         { status: 400 }
       )
     }
@@ -128,8 +150,8 @@ export async function POST(request: NextRequest) {
             id: artwork.id,
             brand: artwork.brand,
             filename: artwork.filename,
-            width: metadata.width,
-            height: metadata.height
+            width,
+            height
           }
         },
         { status: 201 }

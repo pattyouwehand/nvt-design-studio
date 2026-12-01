@@ -5,12 +5,17 @@ import { getStudioUser } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { supabaseAdmin } from '@/lib/supabaseAdmin'
 
+export const runtime = 'nodejs'
+
 type RouteContext = {
   params: Promise<{ id: string }>
 }
 
 const BUCKET = 'artworks'
 const MAX_FILE_SIZE = 15 * 1024 * 1024
+const MAX_DIMENSION = 10000
+const MAX_INPUT_PIXELS = 40_000_000
+const ALLOWED_FORMATS = ['png', 'jpeg', 'webp']
 
 export async function PATCH( request: NextRequest, context: RouteContext ) {
   const user = await getStudioUser()
@@ -98,10 +103,7 @@ export async function PATCH( request: NextRequest, context: RouteContext ) {
   }
 }
 
-export async function PUT(
-  request: NextRequest,
-  context: RouteContext
-) {
+export async function PUT(request: NextRequest, context: RouteContext) {
   const user = await getStudioUser()
 
   if (!user) {
@@ -135,18 +137,9 @@ export async function PUT(
       )
     }
 
-    if (
-      !['image/png', 'image/jpeg', 'image/webp'].includes(file.type)
-    ) {
-      return NextResponse.json(
-        { error: 'Only PNG, JPEG and WebP images are allowed.' },
-        { status: 400 }
-      )
-    }
-
     if (file.size === 0 || file.size > MAX_FILE_SIZE) {
       return NextResponse.json(
-        { error: 'Image must be smaller than 15 MB.' },
+        { error: 'Image must be between 1 byte and 15 MiB.' },
         { status: 400 }
       )
     }
@@ -156,11 +149,33 @@ export async function PUT(
     let optimizedImage: Buffer
 
     try {
-      optimizedImage = await sharp(buffer, {
-        limitInputPixels: 40_000_000
+      const image = sharp(buffer, {
+        limitInputPixels: MAX_INPUT_PIXELS,
+        failOn: 'warning'
       })
+
+      const metadata = await image.metadata()
+
+      if (
+        !metadata.format ||
+        !ALLOWED_FORMATS.includes(metadata.format) ||
+        !metadata.width ||
+        !metadata.height ||
+        metadata.width > MAX_DIMENSION ||
+        metadata.height > MAX_DIMENSION ||
+        (metadata.pages ?? 1) > 1
+      ) {
+        return NextResponse.json(
+          { error: 'Only valid PNG, JPEG and WebP images are supported.' },
+          { status: 400 }
+        )
+      }
+
+      optimizedImage = await image
         .rotate()
-        .resize(1600, 1600, {
+        .resize({
+          width: 1600,
+          height: 1600,
           fit: 'inside',
           withoutEnlargement: true
         })
@@ -171,7 +186,7 @@ export async function PUT(
         .toBuffer()
     } catch {
       return NextResponse.json(
-        { error: 'Invalid or unsupported image file.' },
+        { error: 'Invalid, corrupted or oversized image.' },
         { status: 400 }
       )
     }
