@@ -142,6 +142,8 @@ model Order {
   discountAmount        Int         @default(0)
   total                 Int
   currency              String      @default("eur")
+  checkoutAttemptId     String?     @unique
+  checkoutFingerprint   String?
   stripePaymentIntentId String?     @unique
   shippingAddress       Json?
   customerNote          String?

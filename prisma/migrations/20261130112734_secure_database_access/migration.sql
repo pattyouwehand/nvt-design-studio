@@ -13,7 +13,6 @@ ALTER TABLE public."Product" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."ProductSharedImage" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."PublishedProduct" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."SharedImage" ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public."_prisma_migrations" ENABLE ROW LEVEL SECURITY;
 
 -- Remove unnecessary public table privileges
 REVOKE ALL PRIVILEGES ON TABLE
@@ -28,9 +27,22 @@ REVOKE ALL PRIVILEGES ON TABLE
   public."Product",
   public."ProductSharedImage",
   public."PublishedProduct",
-  public."SharedImage",
-  public."_prisma_migrations"
+  public."SharedImage"
 FROM anon, authenticated, PUBLIC;
+
+-- Secure Prisma migration metadata when present.
+-- This table may not exist in a shadow database.
+DO $$
+BEGIN
+  IF to_regclass('public._prisma_migrations') IS NOT NULL THEN
+    ALTER TABLE public."_prisma_migrations"
+      ENABLE ROW LEVEL SECURITY;
+
+    REVOKE ALL PRIVILEGES ON TABLE
+      public."_prisma_migrations"
+    FROM anon, authenticated, PUBLIC;
+  END IF;
+END $$;
 
 -- Secure default privileges for future database objects
 ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public
