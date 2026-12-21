@@ -142,12 +142,17 @@ model Order {
   discountAmount        Int         @default(0)
   total                 Int
   currency              String      @default("eur")
+  checkoutAttemptId     String?     @unique
+  checkoutFingerprint   String?
   stripePaymentIntentId String?     @unique
   shippingAddress       Json?
   customerNote          String?
   items                 OrderItem[]
   createdAt             DateTime    @default(now())
   updatedAt             DateTime    @updatedAt
+  lastReconciledAt      DateTime?
+
+  @@index([status, lastReconciledAt, id])
 }
 
 model OrderItem {
@@ -164,13 +169,15 @@ model OrderItem {
 }
 
 model ContactMessage {
-  id        String   @id @default(cuid())
-  brand     String
-  name      String
-  email     String
-  message   String
-  status    String   @default("new")
-  emailSent Boolean  @default(false)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id          String   @id @default(cuid())
+  brand       String
+  name        String
+  email       String
+  subject     String?
+  orderNumber String?
+  message     String
+  status      String   @default("new")
+  emailSent   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }

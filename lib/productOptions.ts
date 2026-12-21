@@ -99,29 +99,111 @@ export const productOptions: Record<BrandId, BrandProductOptions> = {
     ]
   },
 
+
   'everyday-originals': {
     categories: [
-      { id: 'travel-adventure', name: 'Travel & Adventure' },
-      { id: 'food-drinks', name: 'Food & Drinks' },
-      { id: 'music-culture', name: 'Music & Culture' },
-      { id: 'nature-outdoors', name: 'Nature & Outdoors' }
+      { id: 'on-the-move', name: 'On the Move' },
+      { id: 'everyday-living', name: 'Everyday Living' },
+      { id: 'arts-culture', name: 'Arts & Culture' },
+      { id: 'nature-beyond', name: 'Nature & Beyond' },
+      { id: 'attitude-humor', name: 'Attitude & Humor' }
     ],
+
     collections: [
+      // ON THE MOVE
       { id: 'roadtrip-club', name: 'The Roadtrip Club' },
+      { id: 'vanlife-diaries', name: 'Vanlife Diaries' },
+      { id: 'two-wheels', name: 'Two Wheels' },
+      { id: 'heavy-metal', name: 'Heavy Metal' },
+      { id: 'city-stories', name: 'City Stories' },
+      { id: 'wanderlust', name: 'Wanderlust' },
+
+      // EVERYDAY LIVING
       { id: 'daily-essentials', name: 'Daily Essentials' },
+      { id: 'bookish-things', name: 'Bookish Things' },
+      { id: 'office-survival', name: 'Office Survival' },
+      { id: 'hobby-hours', name: 'Hobby Hours' },
+      { id: 'the-good-life', name: 'The Good Life' },
+      { id: 'home-sweet-home', name: 'Home Sweet Home' },
+
+      // ARTS & CULTURE
       { id: 'good-vibrations', name: 'Good Vibrations' },
-      { id: 'outside-the-lines', name: 'Outside the Lines' }
+      { id: 'creative-souls', name: 'Creative Souls' },
+      { id: 'pop-culture', name: 'Pop Culture' },
+      { id: 'between-the-lines', name: 'Between the Lines' },
+      { id: 'ink-and-icons', name: 'Ink & Icons' },
+
+      // NATURE & BEYOND
+      { id: 'outside-the-lines', name: 'Outside the Lines' },
+      { id: 'animal-lovers', name: 'Animal Lovers' },
+      { id: 'flower-power', name: 'Flower Power' },
+      { id: 'moonchild', name: 'Moonchild' },
+      { id: 'forces-of-nature', name: 'Forces of Nature' },
+      { id: 'ocean-vibes', name: 'Ocean Vibes' },
+
+      // ATTITUDE & HUMOR
+      { id: 'after-dark', name: 'After Dark' },
+      { id: 'no-filter', name: 'No Filter' },
+      { id: 'mood-of-the-day', name: 'Mood of the Day' },
+      { id: 'life-happens', name: 'Life Happens' },
+      { id: 'bad-decisions', name: 'Bad Decisions' }
     ],
+
     labels: [
+      // TRAVEL & VEHICLES
       { id: 'roadtrip', name: 'Roadtrip' },
-      { id: 'retro', name: 'Retro' },
+      { id: 'vanlife', name: 'Vanlife' },
+      { id: 'camper', name: 'Camper' },
+      { id: 'truck', name: 'Trucks' },
+      { id: 'motorcycle', name: 'Motorcycles' },
+      { id: 'bicycle', name: 'Bicycles' },
+      { id: 'cars', name: 'Cars' },
+      { id: 'travel', name: 'Travel' },
+      { id: 'city', name: 'Cities' },
+      { id: 'beach', name: 'Beach' },
+
+      // EVERYDAY LIVING
       { id: 'coffee', name: 'Coffee' },
       { id: 'food', name: 'Food' },
+      { id: 'drinks', name: 'Drinks' },
+      { id: 'books', name: 'Books' },
+      { id: 'office', name: 'Office' },
+      { id: 'hobbies', name: 'Hobbies' },
+      { id: 'home', name: 'Home' },
+      { id: 'lifestyle', name: 'Lifestyle' },
+
+      // ARTS & CULTURE
       { id: 'music', name: 'Music' },
-      { id: 'beach', name: 'Beach' },
+      { id: 'guitar', name: 'Guitar' },
+      { id: 'art', name: 'Art' },
+      { id: 'literature', name: 'Literature' },
+      { id: 'pop-culture', name: 'Pop Culture' },
+      { id: 'tattoo', name: 'Tattoo Art' },
+      { id: 'old-school', name: 'Old School' },
+
+      // NATURE & BEYOND
       { id: 'nature', name: 'Nature' },
+      { id: 'dogs', name: 'Dogs' },
+      { id: 'cats', name: 'Cats' },
+      { id: 'wildlife', name: 'Wildlife' },
+      { id: 'flowers', name: 'Flowers' },
+      { id: 'forest', name: 'Forest' },
+      { id: 'ocean', name: 'Ocean' },
+      { id: 'moon', name: 'Moon' },
+      { id: 'stars', name: 'Stars' },
+      { id: 'weather', name: 'Weather' },
+
+      // ATTITUDE & HUMOR
       { id: 'humor', name: 'Humor' },
-      { id: 'lifestyle', name: 'Lifestyle' }
+      { id: 'sarcasm', name: 'Sarcasm' },
+      { id: 'spicy', name: 'Spicy' },
+      { id: 'cheeky', name: 'Cheeky' },
+      { id: 'motivational', name: 'Motivational' },
+      { id: 'mood', name: 'Mood' },
+
+      // STYLE
+      { id: 'retro', name: 'Retro' },
+      { id: 'minimalist', name: 'Minimalist' }
     ]
   }
 }
